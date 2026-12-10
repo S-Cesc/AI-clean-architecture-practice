@@ -1,0 +1,56 @@
+{
+	// Visit https://aka.ms/tsconfig to read more about this file
+	"compilerOptions": {
+		// File Layout
+		// `rootDir` is intentionally NOT set here: `tsc --noEmit` must be able to
+		// typecheck `src` + `tests` together without TS6059. `rootDir` lives in
+		// tsconfig.build.json, which emits only `src` to `dist`.
+		"outDir": "./dist",
+		"paths": {
+			"@/*": ["./src/*"]
+		},
+
+		// Environment Settings
+		// See also https://aka.ms/tsconfig/module
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"target": "esnext",
+		"rewriteRelativeImportExtensions": true,
+		"allowImportingTsExtensions": true,
+		"types": ["node"],
+		// For nodejs:
+		// "lib": ["esnext"],
+		// "types": ["node"],
+		// and npm install -D @types/node
+
+		// Other Outputs
+		"sourceMap": true,
+		"declaration": true,
+		"declarationMap": true,
+
+		// Stricter Typechecking Options
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+
+		// Style Options
+		"noImplicitReturns": true,
+		"noImplicitOverride": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		// "noFallthroughCasesInSwitch": true,
+		// "noPropertyAccessFromIndexSignature": true,
+
+		// Recommended Options
+		"strict": true,
+		"jsx": "react-jsx",
+		"verbatimModuleSyntax": true,
+		"isolatedModules": true,
+		"noUncheckedSideEffectImports": true,
+		"moduleDetection": "force",
+		"skipLibCheck": true,
+
+		// Base config is for typechecking only; emission lives in tsconfig.build.json.
+		"noEmit": true
+	},
+	"exclude": ["node_modules", "dist", "coverage"]
+}

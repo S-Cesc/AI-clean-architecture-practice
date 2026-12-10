@@ -1,0 +1,78 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"includes": [
+			"**",
+			"!!**/dist",
+			"!!**/node_modules",
+			"!!**/coverage",
+			"!!**/.vitest-cache",
+			"!!**/.vite",
+			"!!**/*.tsbuildinfo"
+		]
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab"
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended"
+		}
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "double"
+		}
+	},
+	"assist": {
+		"enabled": true,
+		"actions": {
+			"source": {
+				"organizeImports": {
+					"level": "on",
+					"options": {
+						"groups": [
+							{ "type": true, "source": ":NODE:" },
+							{ "type": false, "source": ":NODE:" },
+							{ "type": true, "source": ":BUN:" },
+							{ "type": false, "source": ":BUN:" },
+							{ "type": true, "source": ":PACKAGE:" },
+							{ "type": false, "source": ":PACKAGE:" },
+							{ "type": true, "source": "@/domain" },
+							{ "type": false, "source": "@/domain" },
+							{ "type": true, "source": "@/domain/shared" },
+							{ "type": false, "source": "@/domain/shared" },
+							{ "type": true, "source": "@/domain/events" },
+							{ "type": false, "source": "@/domain/events" },
+							{ "type": true, "source": "@/domain/value-objects" },
+							{ "type": false, "source": "@/domain/value-objects" },
+							{ "type": true, "source": "@/domain/entities" },
+							{ "type": false, "source": "@/domain/entities" },
+							{ "type": true, "source": "@/application" },
+							{ "type": false, "source": "@/application" },
+							{ "type": true, "source": "@/application/use-cases" },
+							{ "type": false, "source": "@/application/use-cases" },
+							{ "type": true, "source": "@/application/ports" },
+							{ "type": false, "source": "@/application/ports" },
+							{ "type": true, "source": "@/infraestructure" },
+							{ "type": false, "source": "@/infraestructure" },
+							{ "type": true, "source": "@/infraestructure/adapters" },
+							{ "type": false, "source": "@/infraestructure/adapters" },
+							{ "type": true, "source": "@/infraestructure/persistence" },
+							{ "type": false, "source": "@/infraestructure/persistence" },
+							{ "type": true, "source": "@/infraestructure/http" },
+							{ "type": false, "source": "@/infraestructure/http" }
+						]
+					}
+				}
+			}
+		}
+	}
+}

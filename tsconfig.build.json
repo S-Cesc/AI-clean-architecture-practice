@@ -1,0 +1,27 @@
+{
+	// Build config: emit `src` to `dist`. Does NOT run tests.
+	// Use: pnpm exec tsc -p tsconfig.build.json   (or: pnpm tsc:build)
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		// `tsconfig.json` sets noEmit for typechecking; build must emit.
+		"noEmit": false,
+
+		// Only `src` is emitted, under `dist`, preserving structure.
+		"rootDir": "./src",
+		"outDir": "./dist",
+
+		// Outputs (inherited, restated for clarity)
+		"sourceMap": true,
+		"declaration": true,
+		"declarationMap": true
+	},
+	"include": ["src/**/*"],
+	"exclude": [
+		"node_modules",
+		"dist",
+		"coverage",
+		"tests",
+		"**/*.spec.ts",
+		"**/*.test.ts"
+	]
+}

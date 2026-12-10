@@ -1,0 +1,12 @@
+[
+	{ "id": "mgr-1", "name": "Marta Garcia", "role": "manager" },
+	{ "id": "mgr-2", "name": "Pau Serrano", "role": "manager" },
+
+	{ "id": "fin-1", "name": "Laia Ferrer", "role": "finance" },
+	{ "id": "fin-2", "name": "Jordi Pujol", "role": "finance" },
+
+	{ "id": "emp-1", "name": "Anna Roca", "role": "employee" },
+	{ "id": "emp-2", "name": "Marc Soler", "role": "employee" },
+	{ "id": "emp-3", "name": "Clara Rovira", "role": "employee" },
+	{ "id": "emp-4", "name": "Xavi Mas", "role": "employee" }
+]

@@ -1,0 +1,13 @@
+node_modules/
+coverage/
+dist/
+.DS_Store
+*.log
+*.tsbuildinfo
+src/**/*.js
+src/**/*.d.ts
+src/**/*.map
+tests/**/*.js
+tests/**/*.d.ts
+tests/**/*.map
+
