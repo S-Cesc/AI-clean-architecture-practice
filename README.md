@@ -2,7 +2,7 @@
 
 Aplicació TypeScript per introduir despeses dels empleats i resoldre-les com a aprovades o rebutjades. Els usuaris amb rol `manager` o `finance` poden aprovar i rebutjar despeses, sempre que no siguin despeses pròpies; `finance` pot resoldre qualsevol despesa, mentre que `manager` només pot resoldre les que requereixen el seu rol.
 
-Aquest és un projecte generat amb l'assistència de l'AI d'OpenCode.
+Aquest és un projecte generat amb l'assistència de l'AI d'OpenCode v2.2.7 (model Seaglass Alpha Free).
 
 ## Tecnologies
 
