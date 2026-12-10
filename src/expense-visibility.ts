@@ -1,7 +1,6 @@
 import type { Expense } from "@/domain/entities/Expense";
 import type { User } from "@/domain/entities/User";
-import type { Role } from "@/domain/shared/Role";
-import { isLowerRole } from "@/domain/shared/Role";
+import { isLowerRole, type Role } from "@/domain/shared/Role";
 
 export type ExpenseView = "pending" | "approved" | "rejected";
 
@@ -15,11 +14,17 @@ function hasRequestedView(expense: Expense, view: ExpenseView): boolean {
 function effectiveResolverRole(
 	expense: Expense,
 	users: readonly User[],
-): Role | null | undefined {
-	if (!expense.isResolved() || expense.resolvedById === null) return null;
-	if (expense.resolvedById === "authomatic") return null;
+): Role | undefined {
+	if (
+		expense.isPending() ||
+		expense.resolvedById === undefined ||
+		expense.resolvedById === null
+	)
+		return undefined;
+
+	if (expense.resolvedById === "authomatic") return undefined;
 	const resolvedBy = expense.resolvedById;
-	return users.find((candidate) => candidate.id === resolvedBy)?.role;
+	return users.find((resolver) => resolver.id === resolvedBy)?.role;
 }
 
 function canViewExpense(
@@ -27,26 +32,19 @@ function canViewExpense(
 	user: User,
 	users: readonly User[],
 ): boolean {
-	if (user.id === expense.requesterId) return true;
+	if (expense.requesterId === user.id) return true;
 	if (user.role === "finance") return true;
-
-	if (
-		!expense.isResolved() ||
-		expense.resolvedById === null ||
-		expense.resolvedById === "authomatic"
-	) {
+	if (expense.resolverRole === null) return true; //No s'ha de donar
+	if (expense.isPending()) {
+		return !isLowerRole(user.role, expense.resolverRole);
+	} else {
+		const theEffectiveResolverRole = effectiveResolverRole(expense, users);
+		if (theEffectiveResolverRole === undefined) return true;
 		return (
-			expense.resolverRole === null ||
-			!isLowerRole(user.role, expense.resolverRole)
+			!isLowerRole(user.role, expense.resolverRole) &&
+			!isLowerRole(user.role, theEffectiveResolverRole)
 		);
 	}
-
-	const theEffectiveResolverRole = effectiveResolverRole(expense, users);
-	return (
-		theEffectiveResolverRole === undefined ||
-		theEffectiveResolverRole == null ||
-		!isLowerRole(user.role, theEffectiveResolverRole)
-	);
 }
 
 export function filterExpensesForUser(

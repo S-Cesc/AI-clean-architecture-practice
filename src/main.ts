@@ -6,7 +6,11 @@ import type { Result } from "@/application/ports/Result";
 import { formatFailure } from "@/application/ports/Result";
 import { ResolveExpense } from "@/application/use-cases/Resolve-expense";
 import { SubmitExpense } from "@/application/use-cases/Submit_expense";
-import type { ExpCat, Expense } from "@/domain/entities/Expense";
+import {
+	type ExpCat,
+	type Expense,
+	PENDING_VALUE,
+} from "@/domain/entities/Expense";
 import type { User } from "@/domain/entities/User";
 import type { IdGenerator } from "@/domain/value-objects/Identifiers";
 import { LocalDate } from "@/domain/value-objects/Local-date";
@@ -68,6 +72,12 @@ function printExpense(expense: Expense, index?: number): void {
 	console.log(
 		`   ${Money.toString(expense.amount)} | requesterId=${expense.requesterId} resolverRole=${expense.resolverRole ?? "null"}`,
 	);
+	const rejectReason = expense.rejectReason;
+	if (rejectReason !== null && rejectReason !== PENDING_VALUE) {
+		console.log(
+		`	Reason: ${rejectReason}`,
+	);
+	}
 }
 
 async function submitExpense(
